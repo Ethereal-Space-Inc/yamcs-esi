@@ -65,6 +65,10 @@ public class VcEdlDownlinkHandler extends AbstractTmDataLink implements VcDownli
                     frame.getVcFrameSeq(),
                     frame.getFirstHeaderPointer(), frame.getDataStart(), frame.getDataEnd());
         }
+        if((frame.getData()[2] & 8) != 0) {
+            log.trace("Dropping frame since dest field is set.");
+            return;
+        }
         ertime = frame.getEarthRceptionTime();
         frameSeqCount = frame.getVcFrameSeq();
 
